@@ -1,5 +1,9 @@
 from models.email_message import Email
+from checkers.warning_words import getWarning
 
+email = Email("password", "link")
 
-email = Email("Hello", "how is it going")
-print(email.subject + email.body)
+result = getWarning(email)
+print(result)
+    
+
