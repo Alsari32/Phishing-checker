@@ -1,13 +1,11 @@
 from models.Email import Email
 from models.Link import Link
 from checkers.warning_words import getWarning
+from checkers.link_checker import getLink
 
-email = Email("Your password was changed", " and a link popt out", [])
 
-result = getWarning(email)
-print(result)
+my_link = Link("www.paypal.com", "http://paypal.com/verify")
 
-my_link = Link("www.paypal.com", "http://paypa1-login.xyz/verify")
-email = Email("Verify your account", "Click the link below.", [my_link])
+results = getLink(my_link)
+print(results)
 
-print(email.links[0].real_url)
